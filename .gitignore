@@ -45,6 +45,4 @@ out/
 .DS_Store
 ._*
 
-/notes/
-
-AGENTS.md
+.agents/skills/preferences
