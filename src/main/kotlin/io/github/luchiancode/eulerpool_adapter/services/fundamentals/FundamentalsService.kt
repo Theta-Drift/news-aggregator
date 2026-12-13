@@ -18,12 +18,15 @@ class FundamentalsService internal constructor(
     private val fundamentalsClient: FundamentalsClient,
 ) {
     fun getQuotes(symbols: List<String>, fetchedAt: Instant = Instant.now()): Map<String, EPQuote> =
-        fundamentalsClient.getQuotes(symbols.joinToString(","))
-            ?.mapValues { (symbol, quote) -> EPQuote(symbol, quote.price, fetchedAt) }
-            .orEmpty()
+        runCatching {
+            fundamentalsClient.getQuotes(symbols.joinToString(","))
+                ?.mapValues { (symbol, quote) -> EPQuote(symbol, quote.price, fetchedAt) }
+                .orEmpty()
+        }.getOrDefault(emptyMap())
 
     fun getRatios(symbol: String, fetchedAt: Instant = Instant.now()): EPRatio? =
-        fundamentalsClient.getRatios(symbol)?.toRatio(symbol, fetchedAt)
+        runCatching { fundamentalsClient.getRatios(symbol)?.toRatio(symbol, fetchedAt) }
+            .getOrNull()
 
     fun getInstruments(assetClass: AssetClass, page: Int, size: Int): Page<EPInstrument>? {
         val pageable = PageRequest.of(page, size)

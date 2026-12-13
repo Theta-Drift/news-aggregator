@@ -11,7 +11,9 @@ class OhlcvService internal constructor(
     private val ohlcvClient: OhlcvClient,
 ) {
     fun getOhlcv(symbol: String, from: Instant, to: Instant): List<EPOhlcv> =
-        ohlcvClient.getOhlcv(symbol, from.epochSecond, to.epochSecond)
-            ?.toOhlcvList(symbol)
-            .orEmpty()
+        runCatching {
+            ohlcvClient.getOhlcv(symbol, from.epochSecond, to.epochSecond)
+                ?.toOhlcvList(symbol)
+                .orEmpty()
+        }.getOrDefault(emptyList())
 }
