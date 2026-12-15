@@ -5,7 +5,7 @@ import java.time.Instant
 import java.time.LocalDate
 
 data class EPRatio(
-    val symbol: String,
+    val ticker: String,
     val asOf: LocalDate?,
     val updatedAt: Instant?,
     val fetchedAt: Instant,

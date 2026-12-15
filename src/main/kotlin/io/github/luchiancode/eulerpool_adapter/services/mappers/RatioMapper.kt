@@ -4,7 +4,7 @@ import io.github.luchiancode.eulerpool_adapter.clients.dto.FinancialRatiosDto
 import io.github.luchiancode.eulerpool_adapter.domain.EPRatio
 import java.time.Instant
 
-internal fun FinancialRatiosDto.toRatio(symbol: String, fetchedAt: Instant): EPRatio? {
+internal fun FinancialRatiosDto.toRatio(ticker: String, fetchedAt: Instant): EPRatio? {
     val values = data?.firstOrNull() ?: return null
     val numbers = buildMap {
         for ((name, value) in values) {
@@ -13,5 +13,5 @@ internal fun FinancialRatiosDto.toRatio(symbol: String, fetchedAt: Instant): EPR
         }
     }
     
-    return EPRatio(symbol, asOf, updatedAt, fetchedAt, numbers)
+    return EPRatio(ticker, asOf, updatedAt, fetchedAt, numbers)
 }

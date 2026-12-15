@@ -4,7 +4,7 @@ import java.math.BigDecimal
 import java.time.Instant
 
 data class EPOhlcv(
-    val symbol: String,
+    val ticker: String,
     val timestamp: Instant,
     val open: BigDecimal,
     val high: BigDecimal,

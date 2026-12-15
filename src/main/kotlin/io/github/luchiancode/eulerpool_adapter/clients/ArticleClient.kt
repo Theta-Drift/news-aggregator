@@ -15,7 +15,7 @@ internal class ArticleClient(
     private companion object {
         const val LATEST_ARTICLES_FEED = "/eulerpool-news/feed.xml?language=en"
         const val MARKET_ARTICLES = "/datasets/news?limit={limit}"
-        const val TICKER_ARTICLES = "/research/news/{symbol}"
+        const val TICKER_ARTICLES = "/research/news/{ticker}"
     }
 
     fun getLatestArticlesFeed(): String? = restClient.get()
@@ -27,6 +27,6 @@ internal class ArticleClient(
     fun getArticles(limit: Int): MarketArticlesDto? =
         restClient.get().uri(MARKET_ARTICLES, limit).retrieve().body(MarketArticlesDto::class.java)
 
-    fun getArticlesForTicker(symbol: String): List<TickerArticleDto>? =
-        restClient.get().uri(TICKER_ARTICLES, symbol).retrieve().body<List<TickerArticleDto>>()
+    fun getArticlesForTicker(ticker: String): List<TickerArticleDto>? =
+        restClient.get().uri(TICKER_ARTICLES, ticker).retrieve().body<List<TickerArticleDto>>()
 }

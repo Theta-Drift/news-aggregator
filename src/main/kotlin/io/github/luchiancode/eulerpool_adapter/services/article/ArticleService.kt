@@ -21,5 +21,5 @@ class ArticleService internal constructor(
 
     fun getArticles(limit: Int) = articleClient.getArticles(limit)
 
-    fun getArticlesForTicker(symbol: String) = articleClient.getArticlesForTicker(symbol)
+    fun getArticlesForTicker(ticker: String) = articleClient.getArticlesForTicker(ticker)
 }

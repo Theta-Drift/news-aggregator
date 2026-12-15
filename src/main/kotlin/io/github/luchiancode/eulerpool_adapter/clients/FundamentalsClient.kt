@@ -15,16 +15,16 @@ internal class FundamentalsClient(
 ) {
     private companion object {
         const val QUOTES = "/market/quotes/latest?stocks={stocks}"
-        const val RATIOS = "/datasets/ratios/{symbol}"
+        const val RATIOS = "/datasets/ratios/{ticker}"
         const val EQUITIES = "/equity/list?offset={offset}&limit={limit}"
         const val ETFS = "/etf/list/{start}/{end}"
     }
 
-    fun getQuotes(symbols: String): Map<String, QuoteDto>? =
-        restClient.get().uri(QUOTES, symbols).retrieve().body<Map<String, QuoteDto>>()
+    fun getQuotes(tickers: String): Map<String, QuoteDto>? =
+        restClient.get().uri(QUOTES, tickers).retrieve().body<Map<String, QuoteDto>>()
 
-    fun getRatios(symbol: String): FinancialRatiosDto? =
-        restClient.get().uri(RATIOS, symbol).retrieve().body(FinancialRatiosDto::class.java)
+    fun getRatios(ticker: String): FinancialRatiosDto? =
+        restClient.get().uri(RATIOS, ticker).retrieve().body(FinancialRatiosDto::class.java)
 
     fun getEquities(offset: Long, limit: Int): EulerpoolPageDto<EquityInstrumentDto>? =
         restClient.get().uri(EQUITIES, offset, limit).retrieve().body<EulerpoolPageDto<EquityInstrumentDto>>()

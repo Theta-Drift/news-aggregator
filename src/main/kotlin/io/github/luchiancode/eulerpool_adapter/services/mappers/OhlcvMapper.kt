@@ -4,7 +4,7 @@ import io.github.luchiancode.eulerpool_adapter.clients.dto.OhlcvDto
 import io.github.luchiancode.eulerpool_adapter.domain.EPOhlcv
 import java.time.Instant
 
-internal fun OhlcvDto.toOhlcvList(symbol: String): List<EPOhlcv> {
+internal fun OhlcvDto.toOhlcvList(ticker: String): List<EPOhlcv> {
     val timestamps = t ?: return emptyList()
     val opens = o ?: return emptyList()
     val highs = h ?: return emptyList()
@@ -24,7 +24,7 @@ internal fun OhlcvDto.toOhlcvList(symbol: String): List<EPOhlcv> {
         val timestamp = Instant.ofEpochSecond(rawTimestamp)
 
         byTimestamp[timestamp] = EPOhlcv(
-            symbol = symbol,
+            ticker = ticker,
             timestamp = timestamp,
             open = open,
             high = high,

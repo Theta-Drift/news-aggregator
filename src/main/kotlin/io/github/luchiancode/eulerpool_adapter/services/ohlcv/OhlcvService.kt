@@ -10,10 +10,10 @@ import org.springframework.stereotype.Service
 class OhlcvService internal constructor(
     private val ohlcvClient: OhlcvClient,
 ) {
-    fun getOhlcv(symbol: String, from: Instant, to: Instant): List<EPOhlcv> =
+    fun getOhlcv(ticker: String, from: Instant, to: Instant): List<EPOhlcv> =
         runCatching {
-            ohlcvClient.getOhlcv(symbol, from.epochSecond, to.epochSecond)
-                ?.toOhlcvList(symbol)
+            ohlcvClient.getOhlcv(ticker, from.epochSecond, to.epochSecond)
+                ?.toOhlcvList(ticker)
                 .orEmpty()
         }.getOrDefault(emptyList())
 }

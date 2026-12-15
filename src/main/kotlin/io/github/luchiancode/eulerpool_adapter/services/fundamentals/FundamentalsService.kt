@@ -17,15 +17,15 @@ import org.springframework.stereotype.Service
 class FundamentalsService internal constructor(
     private val fundamentalsClient: FundamentalsClient,
 ) {
-    fun getQuotes(symbols: List<String>, fetchedAt: Instant = Instant.now()): Map<String, EPQuote> =
+    fun getQuotes(tickers: List<String>, fetchedAt: Instant = Instant.now()): Map<String, EPQuote> =
         runCatching {
-            fundamentalsClient.getQuotes(symbols.joinToString(","))
-                ?.mapValues { (symbol, quote) -> EPQuote(symbol, quote.price, fetchedAt) }
+            fundamentalsClient.getQuotes(tickers.joinToString(","))
+                ?.mapValues { (ticker, quote) -> EPQuote(ticker, quote.price, fetchedAt) }
                 .orEmpty()
         }.getOrDefault(emptyMap())
 
-    fun getRatios(symbol: String, fetchedAt: Instant = Instant.now()): EPRatio? =
-        runCatching { fundamentalsClient.getRatios(symbol)?.toRatio(symbol, fetchedAt) }
+    fun getRatios(ticker: String, fetchedAt: Instant = Instant.now()): EPRatio? =
+        runCatching { fundamentalsClient.getRatios(ticker)?.toRatio(ticker, fetchedAt) }
             .getOrNull()
 
     fun getInstruments(assetClass: AssetClass, page: Int, size: Int): Page<EPInstrument>? {
