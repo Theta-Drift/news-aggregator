@@ -22,7 +22,6 @@ repositories {
 }
 
 dependencies {
-    api("org.springframework.data:spring-data-commons")
     implementation("org.springframework.boot:spring-boot-starter-restclient")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("tools.jackson.module:jackson-module-kotlin")
