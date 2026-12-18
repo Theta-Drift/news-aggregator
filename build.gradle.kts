@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "io.github.luchiancode"
-version = "0.0.1-SNAPSHOT"
+version = findProperty("releaseVersion") as String? ?: "0.1.0"
 
 java {
     toolchain {
@@ -47,6 +47,16 @@ publishing {
     publications {
         create<MavenPublication>("maven") {
             from(components["java"])
+        }
+    }
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/Theta-Drift/news-aggregator")
+            credentials {
+                username = findProperty("gpr.user") as String? ?: System.getenv("GITHUB_ACTOR")
+                password = findProperty("gpr.key") as String? ?: System.getenv("GITHUB_TOKEN")
+            }
         }
     }
 }
