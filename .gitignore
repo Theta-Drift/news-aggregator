@@ -44,5 +44,3 @@ out/
 # macOS metadata
 .DS_Store
 ._*
-
-.agents/skills/preferences

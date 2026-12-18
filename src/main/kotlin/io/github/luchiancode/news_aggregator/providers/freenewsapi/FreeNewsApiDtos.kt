@@ -1,4 +1,4 @@
-package io.github.luchiancode.eulerpool_adapter.providers.freenewsapi
+package io.github.luchiancode.news_aggregator.providers.freenewsapi
 
 import com.fasterxml.jackson.annotation.JsonProperty
 import java.time.Instant

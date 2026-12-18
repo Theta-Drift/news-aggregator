@@ -1,1 +1,1 @@
-rootProject.name = "eulerpool-adapter"
+rootProject.name = "news-aggregator"

@@ -1,4 +1,4 @@
-package io.github.luchiancode.eulerpool_adapter.providers.freenewsapi
+package io.github.luchiancode.news_aggregator.providers.freenewsapi
 
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Component

@@ -1,10 +1,10 @@
-package io.github.luchiancode.eulerpool_adapter.aggregator
+package io.github.luchiancode.news_aggregator.aggregator
 
 import java.time.Instant
 
 data class SourceArticle(
     val source: String,
-    val externalId: String,
+    val id: String,
     val title: String,
     val publishedAt: Instant,
     val body: String? = null,

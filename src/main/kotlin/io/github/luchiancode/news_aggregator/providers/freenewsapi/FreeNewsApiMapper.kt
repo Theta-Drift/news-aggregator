@@ -1,10 +1,10 @@
-package io.github.luchiancode.eulerpool_adapter.providers.freenewsapi
+package io.github.luchiancode.news_aggregator.providers.freenewsapi
 
-import io.github.luchiancode.eulerpool_adapter.aggregator.SourceArticle
+import io.github.luchiancode.news_aggregator.aggregator.SourceArticle
 
 internal fun FreeNewsApiDetailsDto.toSourceArticle(source: String) = SourceArticle(
     source = source,
-    externalId = uuid,
+    id = uuid,
     title = title,
     publishedAt = publishedAt,
     body = body,

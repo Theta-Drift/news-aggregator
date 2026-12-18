@@ -1,7 +1,7 @@
-package io.github.luchiancode.eulerpool_adapter.providers.freenewsapi
+package io.github.luchiancode.news_aggregator.providers.freenewsapi
 
-import io.github.luchiancode.eulerpool_adapter.aggregator.SourceArticle
-import io.github.luchiancode.eulerpool_adapter.providers.ArticleProvider
+import io.github.luchiancode.news_aggregator.aggregator.SourceArticle
+import io.github.luchiancode.news_aggregator.providers.ArticleProvider
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Component
 
