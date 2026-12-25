@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "io.github.luchiancode"
-version = findProperty("releaseVersion") as String? ?: "0.1.0"
+version = "0.1.1"
 
 java {
     toolchain {
