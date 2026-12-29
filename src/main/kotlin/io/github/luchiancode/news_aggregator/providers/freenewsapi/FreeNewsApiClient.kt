@@ -9,10 +9,9 @@ import tools.jackson.databind.JsonNode
 @Component
 internal class FreeNewsApiClient(
     builder: RestClient.Builder,
-    @Value("\${ARTICLE_SOURCE_BASE_URL:https://api.freenewsapi.io/v1}") baseUrl: String,
     @Value("\${ARTICLE_SOURCE_API_KEY:}") apiKey: String,
 ) {
-    private val restClient: RestClient = builder.baseUrl(baseUrl.trimEnd('/'))
+    private val restClient: RestClient = builder.baseUrl("https://api.freenewsapi.io/v1")
         .defaultHeaders { if (apiKey.isNotBlank()) it.set("x-api-key", apiKey) }
         .build()
 
