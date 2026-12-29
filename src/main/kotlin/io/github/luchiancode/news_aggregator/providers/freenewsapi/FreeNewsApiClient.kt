@@ -11,17 +11,26 @@ internal class FreeNewsApiClient(
     builder: RestClient.Builder,
     @Value("\${ARTICLE_SOURCE_API_KEY:}") apiKey: String,
 ) {
+    companion object {
+        private val TOPICS = listOf("business", "finance", "economy", "energy", "technology", "world")
+    }
+
+    private var topicIndex = 0
+
     private val restClient: RestClient = builder.baseUrl("https://api.freenewsapi.io/v1")
         .defaultHeaders { if (apiKey.isNotBlank()) it.set("x-api-key", apiKey) }
         .build()
 
-    fun getLatestIds(): List<String> =
-        restClient.get()
+    fun getLatestIds(): List<String> {
+        val topic = TOPICS[topicIndex]
+        topicIndex = (topicIndex + 1) % TOPICS.size
+
+        return restClient.get()
             .uri {
                 it.path("/news")
                     .queryParam("language", "en")
                     .queryParam("country", "US")
-                    .queryParam("topic", "business,finance,economy,energy,technology,world")
+                    .queryParam("topic", topic)
                     .queryParam("order_by", "recent")
                     .queryParam("offset", 0)
                     .build()
@@ -32,6 +41,7 @@ internal class FreeNewsApiClient(
             ?.values()
             ?.map { it.path("uuid").asString() }
             .orEmpty()
+    }
 
     fun getDetails(uuid: String): FreeNewsApiDetailsDto? =
         restClient.get()
