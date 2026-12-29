@@ -21,7 +21,7 @@ internal class FreeNewsApiClient(
                 it.path("/news")
                     .queryParam("language", "en")
                     .queryParam("country", "US")
-                    .queryParam("topic", "world")
+                    .queryParam("topic", "business,finance,economy,energy,technology,world")
                     .queryParam("order_by", "recent")
                     .queryParam("offset", 0)
                     .build()

@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "io.github.luchiancode"
-version = "0.1.1"
+version = "0.1.2"
 
 java {
     toolchain {
@@ -23,6 +23,7 @@ repositories {
 }
 
 dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-data-redis")
     implementation("org.springframework.boot:spring-boot-starter-restclient")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("tools.jackson.module:jackson-module-kotlin")
